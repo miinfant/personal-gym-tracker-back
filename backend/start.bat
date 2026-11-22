@@ -38,13 +38,13 @@ echo  ✓ Iniciando servidor
 echo ====================================
 echo.
 echo El servidor estará disponible en:
-echo   http://localhost:5000
+echo   http://localhost:8200
 echo.
 echo API Base URL:
-echo   http://localhost:5000/api
+echo   http://localhost:8200/api
 echo.
 echo Health Check:
-echo   http://localhost:5000/api/health
+echo   http://localhost:8200/api/health
 echo.
 echo Presiona Ctrl+C para detener el servidor
 echo.
