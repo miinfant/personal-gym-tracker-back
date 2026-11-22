@@ -4,3 +4,5 @@ __pycache__/
 backend/data/training.db
 backend/data/training.db-*
 backend/data/db.json
+build/
+dist/

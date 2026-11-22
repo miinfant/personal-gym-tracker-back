@@ -61,3 +61,21 @@ Para copias de seguridad basta con copiar `training.db` con el servidor parado.
 
 La **racha** cuenta semanas consecutivas con al menos `weeklyGoal` sesiones; la semana en curso solo suma
 cuando ya se ha cumplido y no rompe la racha mientras está en curso.
+
+## App de escritorio (.exe)
+
+`packaging/build.ps1` compila el frontend y lo empaqueta junto al backend en un único ejecutable:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\build.ps1
+# o, si el frontend no está en ..\personal-gym-tracker-front\frontend:
+powershell -ExecutionPolicy Bypass -File packaging\build.ps1 -Frontend C:\ruta\al\frontend
+```
+
+Genera `dist\TrainingApp.exe`. Al abrirlo, `backend/desktop.py` arranca la API en un puerto local libre,
+sirve el frontend desde el mismo servidor y lo muestra en una ventana nativa (pywebview + Edge WebView2,
+incluido en Windows 10/11). Al cerrar la ventana se cierra todo.
+
+- Datos: `%LOCALAPPDATA%\TrainingApp\training.db` (independiente de `backend/data` del modo desarrollo).
+- Errores: `%LOCALAPPDATA%\TrainingApp\training-app.log`.
+- Requisitos para compilar: Node.js y Python 3 (el script crea `backend/venv` e instala `requirements-desktop.txt`).

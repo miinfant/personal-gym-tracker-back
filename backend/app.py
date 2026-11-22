@@ -5,7 +5,7 @@ Ejecuta:  python app.py   (puerto por defecto 8200, configurable con PORT)
 import os
 from datetime import date, datetime
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 import stats
@@ -322,6 +322,20 @@ def get_calendar():
         raise ValidationError('Rango de fechas no válido')
     goal = int(store.get_profile().get('weeklyGoal') or 4)
     return jsonify(stats.calendar(store.list_sessions(), start, end, t, goal))
+
+
+# ============================================= frontend compilado (opcional)
+# En la app de escritorio, el frontend (vite build) se sirve desde el mismo servidor.
+FRONTEND_DIR = os.environ.get('GYM_FRONTEND_DIR')
+if FRONTEND_DIR and os.path.isdir(FRONTEND_DIR):
+    @app.get('/', defaults={'path': ''})
+    @app.get('/<path:path>')
+    def frontend(path):
+        if path.startswith('api/'):
+            return jsonify({'error': 'No encontrado'}), 404
+        if path and os.path.isfile(os.path.join(FRONTEND_DIR, path)):
+            return send_from_directory(FRONTEND_DIR, path)
+        return send_from_directory(FRONTEND_DIR, 'index.html')
 
 
 @app.get('/api/health')
