@@ -1,5 +1,6 @@
 venv/
 __pycache__/
 *.pyc
+backend/data/training.db
+backend/data/training.db-*
 backend/data/db.json
-backend/data/db.json.tmp

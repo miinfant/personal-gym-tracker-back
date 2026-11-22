@@ -1,5 +1,5 @@
 """
-API de Forja — registro personal de entrenamiento.
+API de Training App — registro personal de entrenamiento.
 Ejecuta:  python app.py   (puerto por defecto 8200, configurable con PORT)
 """
 import os
@@ -13,7 +13,7 @@ from store import Store
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.environ.get('GYM_DATA_DIR', os.path.join(BASE_DIR, 'data'))
-SEED_DEMO = os.environ.get('GYM_SEED_DEMO', '1') != '0'
+SEED_DEMO = os.environ.get('GYM_SEED_DEMO', '0') == '1'
 
 app = Flask(__name__)
 app.json.ensure_ascii = False
@@ -91,7 +91,7 @@ def update_profile():
     if 'name' in data:
         clean['name'] = str(data['name']).strip()[:60]
     if 'heightCm' in data:
-        clean['heightCm'] = as_number(data['heightCm'], 'heightCm', 100, 250)
+        clean['heightCm'] = as_number(data['heightCm'], 'heightCm', 100, 250, integer=True)
     if 'weeklyGoal' in data:
         clean['weeklyGoal'] = as_number(data['weeklyGoal'], 'weeklyGoal', 1, 7, integer=True)
     if 'theme' in data:
@@ -331,5 +331,5 @@ def health():
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8200))
-    print(f'Forja API en http://localhost:{port}/api  (datos: {store.path})')
+    print(f'Training App API en http://localhost:{port}/api  (datos: {store.path})')
     app.run(debug=True, port=port)

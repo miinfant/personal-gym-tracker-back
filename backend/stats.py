@@ -1,5 +1,5 @@
 """
-Cálculos derivados que muestra el diseño "Forja":
+Cálculos derivados que muestra el diseño "Training App":
 volumen, racha semanal, récords, 1RM estimado, progresión, calendario y resúmenes.
 Todas las funciones son puras: reciben listas de sesiones/ejercicios ya cargadas.
 """

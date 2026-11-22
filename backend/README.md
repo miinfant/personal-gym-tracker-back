@@ -1,7 +1,7 @@
-# Forja — API (Flask)
+# Training App — API (Flask)
 
 Backend del registro personal de entrenamiento. Da servicio al frontend `personal-gym-tracker-front`
-(rediseño "Forja": Inicio, Entrenamientos, Ejercicios, Progreso, Calendario anual y Ajustes).
+(rediseño "Training App": Inicio, Entrenamientos, Ejercicios, Progreso, Calendario anual y Ajustes).
 
 ## Arranque
 
@@ -20,14 +20,15 @@ Variables de entorno opcionales:
 | Variable | Defecto | Uso |
 |---|---|---|
 | `PORT` | `8200` | Puerto HTTP |
-| `GYM_DATA_DIR` | `backend/data` | Carpeta donde se guarda `db.json` |
-| `GYM_SEED_DEMO` | `1` | Con `0`, la primera vez se crea una base vacía (solo la biblioteca de ejercicios) en lugar de un año de datos de ejemplo |
+| `GYM_DATA_DIR` | `backend/data` | Carpeta donde se guarda `training.db` |
+| `GYM_SEED_DEMO` | `0` | Con `1`, al crear la base por primera vez se rellena con un año de datos de ejemplo |
 
 ## Almacenamiento
 
-Todo se guarda en `data/db.json` (perfil, biblioteca de ejercicios, sesiones con sus ejercicios y series, y
-registro de peso corporal). Si no existe, se crea al arrancar; para empezar de cero, bórralo y reinicia.
-Los CSV de la versión anterior no se leen (solo se migran altura y peso desde `user_metrics.json`).
+Los datos se guardan en una base SQLite local: `data/training.db` (tablas `profile`, `exercises`, `sessions`,
+`session_exercises`, `sets` y `body_weight`). Si no existe, se crea al arrancar **vacía**, solo con la
+biblioteca de ejercicios inicial. Para empezar de cero, para el servidor y borra `training.db*`.
+Para copias de seguridad basta con copiar `training.db` con el servidor parado.
 
 ## Modelo
 
